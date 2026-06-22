@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potenciación — Descubrí las reglas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0f172a;
+    --surface:  #1e293b;
+    --surface2: #273449;
+    --border:   #334155;
+    --text:     #e2e8f0;
+    --muted:    #94a3b8;
+    --accent:   #f97316;
+    --green:    #22c55e;
+    --red:      #ef4444;
+    --blue:     #60a5fa;
+    --purple:   #a78bfa;
+    --yellow:   #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center top, #1e3a5f 0%, var(--bg) 65%);
+  }
+  .hero-power-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(4rem, 15vw, 9rem);
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+    transition: all 0.3s;
+    text-shadow: 0 0 60px rgba(249,115,22,0.4);
+  }
+  .hero-power-display sup {
+    font-size: 0.45em;
+    color: var(--yellow);
+    vertical-align: super;
+  }
+  .hero-tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 560px;
+  }
+  .hero-tagline strong { color: var(--text); }
+  .hero-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    min-height: 1.4em;
+  }
+  .hero-counter span { color: var(--accent); font-weight: 600; }
+  .btn-start {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.85rem 2.5rem;
+    border: none; border-radius: 100px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,23,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+  }
+  .nav-pill {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .nav-pill:hover, .nav-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(249,115,22,0.08); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(249,115,22,0.35);
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--blue);
+    margin: 2rem 0 0.8rem;
+  }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.3rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .card-accent { border-left: 3px solid var(--accent); }
+  .card-blue   { border-left: 3px solid var(--blue); }
+  .card-green  { border-left: 3px solid var(--green); }
+  .card-purple { border-left: 3px solid var(--purple); }
+
+  /* ── PATTERN TABLE ── */
+  .pattern-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .pattern-table th {
+    background: var(--surface2);
+    color: var(--muted);
+    padding: 0.6rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pattern-table td {
+    padding: 0.7rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .pattern-table tr:last-child td { border-bottom: none; }
+  .pattern-table .highlight { color: var(--accent); font-weight: 600; }
+  .pattern-table .discovery { color: var(--yellow); }
+
+  /* ── INPUTS & INTERACTIONS ── */
+  .fill-blank {
+    display: inline-block;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1em;
+    color: var(--yellow);
+    min-width: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    vertical-align: middle;
+  }
+  .fill-blank:focus { outline: none; border-color: var(--accent); }
+  .fill-blank.correct { border-color: var(--green); color: var(--green); background: rgba(34,197,94,0.08); }
+  .fill-blank.wrong   { border-color: var(--red); color: var(--red); background: rgba(239,68,68,0.08); }
+
+  .check-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    padding: 0.5rem 1.3rem;
+    border-radius: 8px;
+    border: none; cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    transition: opacity 0.15s, transform 0.1s;
+    margin-top: 0.8rem;
+  }
+  .check-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .check-btn:disabled { opacity: 0.5; cursor: default; }
+  .reveal-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem; font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    transition: all 0.15s;
+  }
+  .reveal-btn:hover { border-color: var(--muted); color: var(--text); }
+
+  .feedback {
+    margin-top: 0.8rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.ok  { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: var(--green); display: block; }
+  .feedback.err { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: var(--red); display: block; }
+  .feedback.hint { background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); color: var(--blue); display: block; }
+
+  /* ── REVEAL BOX ── */
+  .reveal-box {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-top: 1rem;
+    display: none;
+  }
+  .reveal-box.visible { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+
+  /* ── DISCOVERY BOX ── */
+  .discovery-box {
+    background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(251,191,36,0.05));
+    border: 1px solid rgba(249,115,22,0.3);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin: 1.5rem 0;
+  }
+  .discovery-box .label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .discovery-box .content {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--yellow);
+  }
+
+  /* ── MATH DISPLAY ── */
+  .math-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: var(--text);
+    text-align: center;
+    padding: 1.2rem;
+    background: var(--surface2);
+    border-radius: 10px;
+    margin: 1rem 0;
+    letter-spacing: -0.5px;
+  }
+  .math-big .base { color: var(--blue); }
+  .math-big .exp  { color: var(--yellow); font-size: 0.65em; vertical-align: super; }
+  .math-big .eq   { color: var(--muted); }
+  .math-big .res  { color: var(--accent); }
+
+  /* ── QUIZ MULTI CHOICE ── */
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+  .quiz-option {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1.1rem;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .quiz-option:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-option.selected { border-color: var(--accent); background: rgba(249,115,22,0.1); color: var(--accent); }
+  .quiz-option.correct  { border-color: var(--green) !important; background: rgba(34,197,94,0.1) !important; color: var(--green) !important; }
+  .quiz-option.wrong    { border-color: var(--red) !important; background: rgba(239,68,68,0.08) !important; color: var(--red) !important; }
+  .quiz-option:disabled { cursor: default; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--surface);
+    border-radius: 100px;
+    height: 6px;
+    margin: 1.5rem 0;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--accent), var(--yellow));
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── SCORE DISPLAY ── */
+  .score-display {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+  .score-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem; font-weight: 700;
+    color: var(--accent);
+  }
+  .score-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+  .score-msg   { font-size: 1.1rem; margin-top: 1rem; color: var(--text); }
+
+  /* ── MARCO TEÓRICO ── */
+  .teoria-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .teoria-block h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .formula-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--yellow);
+    margin: 0.8rem 0;
+  }
+
+  /* ── SLIDER INTERACTIVE ── */
+  .slider-area { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .slider-area label { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; color: var(--muted); min-width: 60px; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    height: 6px; background: var(--border); border-radius: 3px;
+    outline: none; flex: 1; min-width: 120px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px;
+    background: var(--accent); border-radius: 50%; cursor: pointer;
+  }
+  .slider-val {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent); font-size: 1rem; min-width: 28px;
+  }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem; font-weight: 600;
+    padding: 0.4rem 1rem; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ── MISC ── */
+  .emoji-big { font-size: 2.5rem; display: block; margin-bottom: 0.6rem; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .text-accent { color: var(--accent); }
+  .text-green  { color: var(--green); }
+  .text-blue   { color: var(--blue); }
+  .text-yellow { color: var(--yellow); }
+  .text-muted  { color: var(--muted); }
+  sup.exp { font-size: 0.65em; vertical-align: super; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  .pill {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    padding: 0.15rem 0.6rem; border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+  .pill-blue   { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .pill-green  { background: rgba(34,197,94,0.15); color: var(--green); }
+  .pill-yellow { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .pill-orange { background: rgba(249,115,22,0.15); color: var(--accent); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media(max-width:600px) {
+    .slider-area { flex-direction: column; align-items: flex-start; }
+    .pattern-table th, .pattern-table td { padding: 0.5rem 0.4rem; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero" id="inicio">
+  <div id="hero-num" class="hero-power-display">2<sup id="exp-display">1</sup></div>
+  <p class="hero-tagline"><strong>Potenciación en los naturales y en los enteros</strong><br>Un viaje para descubrir las reglas — vos mismo.</p>
+  <div class="hero-counter" id="hero-counter">= <span>2</span></div>
+  <a href="#parte1" class="btn-start">Empezar a explorar ↓</a>
+</section>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="sticky-nav">
+  <a href="#parte1"  class="nav-pill">1 · ¿Qué es?</a>
+  <a href="#parte2"  class="nav-pill">2 · Propiedades</a>
+  <a href="#parte3"  class="nav-pill">3 · Enteros</a>
+  <a href="#autoeval" class="nav-pill">4 · Autoevaluación</a>
+  <a href="#teoria"  class="nav-pill">5 · Marco teórico</a>
+</nav>
+
+<!-- ══════════════════════ PARTE 1: ¿QUÉ ES? ══════════════════════ -->
+<section class="section" id="parte1">
+  <div class="section-badge">🔍 Parte 1 · Descubrimiento</div>
+  <h2 class="section-title">¿Qué tiene que ver una bacteria con la multiplicación?</h2>
+  <p class="section-intro">Antes de que te digan nada, mirá este problema real. Tu trabajo es encontrar el patrón.</p>
+
+  <div class="card card-accent">
+    <p><strong>🦠 Situación:</strong> Una bacteria se duplica cada hora. Empezás con <strong>1 bacteria</strong>. ¿Cuántas hay después de varias horas?</p>
+    <table class="pattern-table" style="margin-top:1rem">
+      <thead><tr><th>Horas</th><th>Bacterias</th><th>Lo que hacés</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td class="highlight">1</td><td class="text-muted mono">—</td></tr>
+        <tr><td>1</td><td class="highlight">2</td><td class="mono">2</td></tr>
+        <tr><td>2</td><td class="highlight">4</td><td class="mono">2 × 2</td></tr>
+        <tr><td>3</td><td class="highlight">8</td><td class="mono">2 × 2 × 2</td></tr>
+        <tr><td>4</td><td class="discovery">?</td><td class="mono">2 × 2 × 2 × ?</td></tr>
+        <tr><td>5</td><td class="discovery">?</td><td class="mono">...</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Completá:</strong> ¿Cuántas bacterias hay a las 4 horas?</p>
+    <input class="fill-blank" id="bact4" placeholder="?" maxlength="4" oninput="checkBact(this,16)">
+    <button class="check-btn" onclick="checkFill('bact4',16,'bact4-fb')">Verificar</button>
+    <div class="feedback" id="bact4-fb"></div>
+
+    <div style="margin-top:0.8rem">¿Y a las 5 horas?
+      <input class="fill-blank" id="bact5" placeholder="?" maxlength="4" oninput="checkBact(this,32)">
+      <button class="check-btn" onclick="checkFill('bact5',32,'bact5-fb')">Verificar</button>
+      <div class="feedback" id="bact5-fb"></div>
+    </div>
+  </div>
+
+  <!-- Descubrimiento del patrón -->
+  <h3>📐 Ahora fijate en la escritura</h3>
+  <p>Escribir "2 × 2 × 2 × 2" es largo. Los matemáticos inventaron una <em>notación más compacta</em>.</p>
+
+  <div class="math-big">
+    <span class="base">2</span><span class="exp">4</span>
+    <span class="eq"> = 2 × 2 × 2 × 2 = </span>
+    <span class="res">16</span>
+  </div>
+
+  <p>Ese "4" que está arriba y chiquito se llama <strong class="text-yellow">exponente</strong>. El 2 de abajo es la <strong class="text-blue">base</strong>.</p>
+
+  <!-- Explorador interactivo -->
+  <h3>🎛️ Jugá con la base y el exponente</h3>
+  <p class="text-muted" style="font-size:0.9rem">Mové los controles y observá cómo cambia el resultado.</p>
+
+  <div class="slider-area">
+    <label>Base</label>
+    <input type="range" min="1" max="10" value="2" id="sl-base" oninput="updateCalc()">
+    <span class="slider-val" id="val-base">2</span>
+  </div>
+  <div class="slider-area">
+    <label>Exponente</label>
+    <input type="range" min="0" max="8" value="4" id="sl-exp" oninput="updateCalc()">
+    <span class="slider-val" id="val-exp">4</span>
+  </div>
+
+  <div class="math-big" id="calc-display">
+    <span class="base">2</span><span class="exp">4</span>
+    <span class="eq"> = </span>
+    <span class="res" id="calc-result">16</span>
+  </div>
+  <div id="calc-develop" style="color:var(--muted); font-family:'JetBrains Mono', monospace; font-size:0.88rem; margin-top:0.3rem; text-align:center;"></div>
+
+  <!-- Preguntas reflexivas -->
+  <h3>💡 Reflexionás, después verificás</h3>
+
+  <div class="card card-blue">
+    <p><strong>Pregunta 1:</strong> ¿Qué pasa con el resultado cuando el exponente es 1? Probalo con cualquier base en el explorador y escribí tu conclusión:</p>
+    <button class="reveal-btn" onclick="toggle('ref1')">Ver explicación</button>
+    <div class="reveal-box" id="ref1">
+      Cualquier número con exponente 1 da el mismo número: <span class="mono text-yellow">a<sup class="exp">1</sup> = a</span>. Tiene sentido: multiplicar una sola vez por el factor es el número mismo.
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <p><strong>Pregunta 2:</strong> ¿Qué pasa cuando el exponente es 0? Mové el slider a 0 para cualquier base. ¿Qué obtenés? ¿Te parece lógico?</p>
+    <button class="reveal-btn" onclick="toggle('ref2')">Ver explicación</button>
+    <div class="reveal-box" id="ref2">
+      Todo número (distinto de 0) elevado a 0 da 1: <span class="mono text-yellow">a<sup class="exp">0</sup> = 1</span>.<br><br>
+      ¿Por qué? Mirá el patrón descendiendo: 2³=8, 2²=4, 2¹=2 … cada vez dividís por 2. Entonces 2⁰ debería ser 2÷2 = 1. ¡La matemática es consistente!
+    </div>
+  </div>
+
+  <!-- Mini quiz 1 -->
+  <h3>✏️ Actividad: Unir notaciones</h3>
+  <p>Seleccioná la opción correcta para cada expresión.</p>
+
+  <div id="match-quiz"></div>
+</section>
+
+<!-- ══════════════════════ PARTE 2: PROPIEDADES ══════════════════════ -->
+<section class="section" id="parte2">
+  <div class="section-badge">🧩 Parte 2 · Propiedades</div>
+  <h2 class="section-title">Las reglas las descubrís vos</h2>
+  <p class="section-intro">En vez de darte las propiedades, vas a deducirlas a partir de ejemplos. Calculá, observá el patrón y formulalo con tus palabras.</p>
+
+  <!-- TABS para cada propiedad -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('prop1')">Producto de misma base</button>
+    <button class="tab-btn" onclick="openTab('prop2')">Cociente de misma base</button>
+    <button class="tab-btn" onclick="openTab('prop3')">Potencia de potencia</button>
+    <button class="tab-btn" onclick="openTab('prop4')">Potencia de producto</button>
+  </div>
+
+  <!-- TAB 1: a^m · a^n = a^(m+n) -->
+  <div class="tab-panel active" id="prop1">
+    <div class="card card-accent">
+      <p><strong>Calculá cada fila completa:</strong></p>
+      <table class="pattern-table">
+        <thead><tr><th>Expresión</th><th>Expansión</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono text-accent">2² × 2³</td>
+            <td class="mono text-muted">(2×2) × (2×2×2)</td>
+            <td class="mono text-yellow">32</td>
+          </tr>
+          <tr>
+            <td class="mono text-accent">3¹ × 3²</td>
+            <td class="mono text-muted">3 × (3×3)</td>
+            <td class="mono text-yellow">27</td>
+          </tr>
+          <tr>
+            <td class="mono text-accent">2⁴ × 2³</td>
+            <td class="mono text-muted">2×2×2×2 × 2×2×2</td>
+            <td class="mono text-yellow">128</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Ahora expresá los resultados como potencia de la <strong>misma base</strong>:</p>
+      <ul>
+        <li class="mono">2² × 2³ = 2<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p1a" placeholder="?" maxlength="2" oninput="checkInline(this,5,'p1a-fb')"> &nbsp;<span style="font-size:0.8rem; color:var(--muted)">(¿cuántos 2s hay en total?)</span></li>
+        <li class="mono" style="margin-top:0.5rem">3¹ × 3² = 3<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p1b" placeholder="?" maxlength="2" oninput="checkInline(this,3,'p1b-fb')"></li>
+        <li class="mono" style="margin-top:0.5rem">2⁴ × 2³ = 2<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p1c" placeholder="?" maxlength="2" oninput="checkInline(this,7,'p1c-fb')"></li>
+      </ul>
+      <div class="feedback" id="p1a-fb"></div>
+      <div class="feedback" id="p1b-fb"></div>
+      <div class="feedback" id="p1c-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:1rem">
+      <p><strong>¿Qué patrón encontrás con los exponentes?</strong> Seleccioná la regla que acabás de descubrir:</p>
+      <div class="quiz-options" id="prop1-quiz">
+        <button class="quiz-option" onclick="checkProp('prop1-quiz',0,'prop1-fb','Se multiplican los exponentes')">aᵐ × aⁿ = a<sup class="exp">m×n</sup> (se multiplican los exponentes)</button>
+        <button class="quiz-option" onclick="checkProp('prop1-quiz',1,'prop1-fb','¡Exacto! Al multiplicar potencias de igual base, se <strong>suman</strong> los exponentes.')">aᵐ × aⁿ = a<sup class="exp">m+n</sup> (se suman los exponentes)</button>
+        <button class="quiz-option" onclick="checkProp('prop1-quiz',0,'prop1-fb','Se restan los exponentes')">aᵐ × aⁿ = a<sup class="exp">m−n</sup> (se restan los exponentes)</button>
+      </div>
+      <div class="feedback" id="prop1-fb"></div>
+    </div>
+
+    <div class="discovery-box">
+      <div class="label">✦ Propiedad que descubriste</div>
+      <div class="content">aᵐ × aⁿ = a<sup style="font-size:0.65em">m+n</sup></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: a^m / a^n = a^(m-n) -->
+  <div class="tab-panel" id="prop2">
+    <div class="card card-accent">
+      <p><strong>Calculá y observá:</strong></p>
+      <table class="pattern-table">
+        <thead><tr><th>Fracción</th><th>Expandido</th><th>Simplificado</th><th>Como potencia</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono text-accent">2⁵ / 2²</td>
+            <td class="mono text-muted">2×2×2×2×2 / 2×2</td>
+            <td class="mono text-yellow">2×2×2</td>
+            <td class="mono text-green">2³</td>
+          </tr>
+          <tr>
+            <td class="mono text-accent">3⁴ / 3¹</td>
+            <td class="mono text-muted">3×3×3×3 / 3</td>
+            <td class="mono text-yellow">3×3×3</td>
+            <td class="mono text-green">3³</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1rem">Completá:</p>
+      <ul>
+        <li class="mono">2⁶ / 2² = 2<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p2a" placeholder="?" maxlength="2" oninput="checkInline(this,4,'p2a-fb')"></li>
+        <li class="mono" style="margin-top:0.5rem">5⁵ / 5³ = 5<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p2b" placeholder="?" maxlength="2" oninput="checkInline(this,2,'p2b-fb')"></li>
+      </ul>
+      <div class="feedback" id="p2a-fb"></div>
+      <div class="feedback" id="p2b-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:1rem">
+      <p><strong>¿Cuál es la regla del cociente?</strong></p>
+      <div class="quiz-options" id="prop2-quiz">
+        <button class="quiz-option" onclick="checkProp('prop2-quiz',0,'prop2-fb','Revisá: ¿los exponentes se suman o se relacionan de otra forma?')">aᵐ / aⁿ = a<sup class="exp">m+n</sup></button>
+        <button class="quiz-option" onclick="checkProp('prop2-quiz',1,'prop2-fb','¡Correcto! Al dividir potencias de igual base, se <strong>restan</strong> los exponentes.')">aᵐ / aⁿ = a<sup class="exp">m−n</sup></button>
+        <button class="quiz-option" onclick="checkProp('prop2-quiz',0,'prop2-fb','Revisá los ejemplos: ¿los exponentes se multiplican?')">aᵐ / aⁿ = a<sup class="exp">m×n</sup></button>
+      </div>
+      <div class="feedback" id="prop2-fb"></div>
+    </div>
+
+    <div class="discovery-box">
+      <div class="label">✦ Propiedad que descubriste</div>
+      <div class="content">aᵐ / aⁿ = a<sup style="font-size:0.65em">m−n</sup> &nbsp;(con a ≠ 0 y m > n)</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: (a^m)^n = a^(m·n) -->
+  <div class="tab-panel" id="prop3">
+    <div class="card card-accent">
+      <p><strong>Calculá paso a paso:</strong></p>
+      <table class="pattern-table">
+        <thead><tr><th>Expresión</th><th>Paso 1</th><th>Paso 2</th><th>Como potencia</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono text-accent">(2²)³</td>
+            <td class="mono text-muted">2² × 2² × 2²</td>
+            <td class="mono text-yellow">4 × 4 × 4 = 64</td>
+            <td class="mono text-green">2⁶</td>
+          </tr>
+          <tr>
+            <td class="mono text-accent">(3¹)⁴</td>
+            <td class="mono text-muted">3 × 3 × 3 × 3</td>
+            <td class="mono text-yellow">81</td>
+            <td class="mono text-green">3⁴</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1rem">Completá:</p>
+      <ul>
+        <li class="mono">(2³)² = 2<sup class="exp">?</sup> &nbsp;<input class="fill-blank" id="p3a" placeholder="?" maxlength="2" oninput="checkInline(this,6,'p3a-fb')"> &nbsp;= <input class="fill-blank" id="p3b" placeholder="?" maxlength="4" oninput="checkInline(this,64,'p3b-fb')"></li>
+      </ul>
+      <div class="feedback" id="p3a-fb"></div>
+      <div class="feedback" id="p3b-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:1rem">
+      <p><strong>¿Qué se hace con los exponentes en (aᵐ)ⁿ?</strong></p>
+      <div class="quiz-options" id="prop3-quiz">
+        <button class="quiz-option" onclick="checkProp('prop3-quiz',1,'prop3-fb','¡Sí! En la potencia de una potencia, los exponentes se <strong>multiplican</strong>.')">(aᵐ)ⁿ = a<sup class="exp">m×n</sup> — se multiplican</button>
+        <button class="quiz-option" onclick="checkProp('prop3-quiz',0,'prop3-fb','Revisá el ejemplo: (2²)³ = 2⁶. ¿2+3=6 o 2×3=6?')">(aᵐ)ⁿ = a<sup class="exp">m+n</sup> — se suman</button>
+        <button class="quiz-option" onclick="checkProp('prop3-quiz',0,'prop3-fb','No, revisá: 2² elevado al cubo no es lo mismo que 2 al cubo.')">(aᵐ)ⁿ = aⁿ — se ignora el primero</button>
+      </div>
+      <div class="feedback" id="prop3-fb"></div>
+    </div>
+
+    <div class="discovery-box">
+      <div class="label">✦ Propiedad que descubriste</div>
+      <div class="content">(aᵐ)ⁿ = a<sup style="font-size:0.65em">m·n</sup></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: (a·b)^n = a^n · b^n -->
+  <div class="tab-panel" id="prop4">
+    <div class="card card-accent">
+      <p><strong>Compará estas dos formas de calcular:</strong></p>
+      <table class="pattern-table">
+        <thead><tr><th>Expresión</th><th>Forma A</th><th>Forma B</th><th>¿Iguales?</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono text-accent">(2 × 3)²</td>
+            <td class="mono text-yellow">6² = 36</td>
+            <td class="mono text-blue">2² × 3² = 4×9 = 36</td>
+            <td class="mono text-green">✓</td>
+          </tr>
+          <tr>
+            <td class="mono text-accent">(5 × 4)²</td>
+            <td class="mono text-yellow">20² = 400</td>
+            <td class="mono text-blue">5² × 4² = 25×16 = 400</td>
+            <td class="mono text-green">✓</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1rem">Verificá vos mismo:</p>
+      <p class="mono">(3 × 2)³ = <input class="fill-blank" id="p4a" placeholder="?" maxlength="4" oninput="checkInline(this,216,'p4a-fb')">  &nbsp; ¿Y 3³ × 2³? = <input class="fill-blank" id="p4b" placeholder="?" maxlength="4" oninput="checkInline(this,216,'p4b-fb')"></p>
+      <div class="feedback" id="p4a-fb"></div>
+      <div class="feedback" id="p4b-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:1rem">
+      <p><strong>¿Cuál es la regla?</strong></p>
+      <div class="quiz-options" id="prop4-quiz">
+        <button class="quiz-option" onclick="checkProp('prop4-quiz',0,'prop4-fb','Casi: el exponente se distribuye, pero entre los factores, no se suma.')">(a × b)ⁿ = aⁿ + bⁿ — se suman</button>
+        <button class="quiz-option" onclick="checkProp('prop4-quiz',1,'prop4-fb','¡Muy bien! El exponente se <strong>distribuye</strong> en el producto.')">(a × b)ⁿ = aⁿ × bⁿ — el exponente se distribuye</button>
+        <button class="quiz-option" onclick="checkProp('prop4-quiz',0,'prop4-fb','No: el exponente afecta a cada factor, no solo al primero.')">(a × b)ⁿ = aⁿ × b</button>
+      </div>
+      <div class="feedback" id="prop4-fb"></div>
+    </div>
+
+    <div class="discovery-box">
+      <div class="label">✦ Propiedad que descubriste</div>
+      <div class="content">(a · b)ⁿ = aⁿ · bⁿ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PARTE 3: ENTEROS ══════════════════════ -->
+<section class="section" id="parte3">
+  <div class="section-badge">➕➖ Parte 3 · Ampliación a ℤ</div>
+  <h2 class="section-title">¿Qué pasa cuando la base es negativa?</h2>
+  <p class="section-intro">Nunca te lo dijeron. Vamos a deducirlo mirando patrones — igual que hicieron los matemáticos.</p>
+
+  <!-- Patrón base negativa -->
+  <h3>🔍 Patrón 1: base negativa, exponentes crecientes</h3>
+  <p>Completá la tabla calculando vos mismo cada potencia. Acordate: <span class="mono text-blue">(−2)² = (−2) × (−2)</span></p>
+
+  <div class="card card-accent">
+    <table class="pattern-table">
+      <thead><tr><th>Potencia</th><th>Desarrollo</th><th>Resultado</th><th>¿Signo?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono text-accent">(−2)¹</td>
+          <td class="mono text-muted">(−2)</td>
+          <td class="mono text-yellow">−2</td>
+          <td><span class="pill pill-orange">negativo</span></td>
+        </tr>
+        <tr>
+          <td class="mono text-accent">(−2)²</td>
+          <td class="mono text-muted">(−2) × (−2)</td>
+          <td class="mono text-yellow">+4</td>
+          <td><span class="pill pill-green">positivo</span></td>
+        </tr>
+        <tr>
+          <td class="mono text-accent">(−2)³</td>
+          <td class="mono text-muted">(−2) × (−2) × (−2)</td>
+          <td class="discovery mono" id="int1-cell">?</td>
+          <td id="int1-sign-cell">—</td>
+        </tr>
+        <tr>
+          <td class="mono text-accent">(−2)⁴</td>
+          <td class="mono text-muted">(−2)×(−2)×(−2)×(−2)</td>
+          <td class="discovery mono" id="int2-cell">?</td>
+          <td id="int2-sign-cell">—</td>
+        </tr>
+        <tr>
+          <td class="mono text-accent">(−2)⁵</td>
+          <td class="mono text-muted">cinco factores de (−2)</td>
+          <td class="discovery mono" id="int3-cell">?</td>
+          <td id="int3-sign-cell">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center">
+      <span class="text-muted" style="font-size:0.9rem">Completá y verificá:</span>
+      <button class="check-btn" onclick="revealIntTable()">Revelar tabla</button>
+    </div>
+    <div class="feedback" id="int-fb"></div>
+  </div>
+
+  <!-- Preguntas de deducción -->
+  <h3>💡 ¿Qué regla encontrás?</h3>
+  <p>Después de completar la tabla, respondé:</p>
+
+  <div class="card card-blue">
+    <p><strong>Cuando la base es negativa:</strong></p>
+    <div class="quiz-options" id="sign-quiz">
+      <button class="quiz-option" onclick="checkProp('sign-quiz',0,'sign-fb','Revisá: ¿los exponentes pares siempre dan positivo o depende del exponente?')">El resultado siempre es negativo</button>
+      <button class="quiz-option" onclick="checkProp('sign-quiz',0,'sign-fb','Revisá: ¿qué pasa con (−2)³?')">El resultado siempre es positivo</button>
+      <button class="quiz-option" onclick="checkProp('sign-quiz',1,'sign-fb','¡Exacto! Exponente par → resultado positivo. Exponente impar → resultado negativo. Esto se debe a cómo se cancela el signo negativo al multiplicar.')">Exponente par → positivo; exponente impar → negativo</button>
+    </div>
+    <div class="feedback" id="sign-fb"></div>
+  </div>
+
+  <!-- Diferencia crucial: (-a)^n vs -a^n -->
+  <h3>⚠️ Cuidado con los paréntesis</h3>
+  <p>Esta es una diferencia muy importante. Antes de ver la explicación, intentá adivinar si son iguales:</p>
+
+  <div class="card" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center; justify-content:space-around">
+    <div style="text-align:center">
+      <div class="math-big" style="font-size:1.4rem; min-width:140px">
+        <span class="text-accent">(−3)²</span>
+      </div>
+      <p class="text-muted" style="font-size:0.85rem">Base negativa, exponente 2</p>
+    </div>
+    <div style="font-size:2rem; color:var(--muted)">vs</div>
+    <div style="text-align:center">
+      <div class="math-big" style="font-size:1.4rem; min-width:140px">
+        <span class="text-accent">−3²</span>
+      </div>
+      <p class="text-muted" style="font-size:0.85rem">Negativo del cuadrado de 3</p>
+    </div>
+  </div>
+
+  <div class="quiz-options" id="paren-quiz" style="margin-top:1rem">
+    <button class="quiz-option" onclick="checkProp('paren-quiz',0,'paren-fb','No son iguales — el paréntesis cambia todo. Intentá calcularlos por separado.')">Son iguales, ambas dan +9</button>
+    <button class="quiz-option" onclick="checkProp('paren-quiz',0,'paren-fb','Tampoco. Calculá (−3)² primero: (−3)×(−3) = ?')">Son iguales, ambas dan −9</button>
+    <button class="quiz-option" onclick="checkProp('paren-quiz',1,'paren-fb','¡Correcto! <strong>(−3)² = (−3)×(−3) = +9</strong> (la base es −3). Pero <strong>−3² = −(3²) = −9</strong> (primero se calcula 3², después se niega). ¡El paréntesis importa mucho!')")">Son diferentes: (−3)² = +9 pero −3² = −9</button>
+  </div>
+  <div class="feedback" id="paren-fb"></div>
+
+  <!-- Exponente negativo -->
+  <h3>🔍 Patrón 2: exponente negativo</h3>
+  <p>Ahora usamos la propiedad del cociente que descubriste antes. Seguí el razonamiento:</p>
+
+  <div class="card card-purple">
+    <p>Sabemos que <span class="mono text-yellow">2⁵ / 2⁵ = 1</span> (cualquier número dividido por sí mismo).</p>
+    <p>Pero también, por la propiedad del cociente: <span class="mono text-blue">2⁵ / 2⁵ = 2⁵⁻⁵ = 2⁰ = 1</span> ✓</p>
+    <hr style="margin:1rem 0">
+    <p>Ahora, ¿qué pasa si el exponente del denominador es <em>mayor</em>?</p>
+    <div class="math-big" style="font-size:1.2rem">
+      <span class="text-blue">2² / 2⁵</span> <span class="eq"> = </span> <span class="text-yellow">2²⁻⁵</span> <span class="eq"> = </span> <span class="text-accent">2⁻³</span>
+    </div>
+    <p>Pero también podemos calcular eso directamente:</p>
+    <div class="math-big" style="font-size:1.2rem">
+      <span class="text-blue">2² / 2⁵</span> <span class="eq"> = </span> <span class="text-yellow">4 / 32</span> <span class="eq"> = </span> <span class="text-accent">1/8</span>
+    </div>
+    <p>¿Y 1/8 se puede escribir como potencia de 2? 8 = 2³, entonces 1/8 = 1/2³</p>
+
+    <p style="margin-top:1rem"><strong>Conclusión:</strong></p>
+    <div class="discovery-box" style="margin-top:0.5rem">
+      <div class="label">✦ Exponente negativo</div>
+      <div class="content">2⁻³ = 1/2³ = 1/8</div>
+    </div>
+  </div>
+
+  <div class="card card-blue" style="margin-top:1rem">
+    <p><strong>Generalizando, ¿qué representa a⁻ⁿ?</strong></p>
+    <div class="quiz-options" id="negexp-quiz">
+      <button class="quiz-option" onclick="checkProp('negexp-quiz',0,'negexp-fb','No: el signo negativo en el exponente no hace el resultado negativo (si la base es positiva).')">Un número negativo</button>
+      <button class="quiz-option" onclick="checkProp('negexp-quiz',1,'negexp-fb','¡Exacto! a⁻ⁿ = 1/aⁿ. El exponente negativo "invierte" la potencia — la pone en el denominador.')">El inverso (recíproco) de la potencia: 1/aⁿ</button>
+      <button class="quiz-option" onclick="checkProp('negexp-quiz',0,'negexp-fb','No, el exponente negativo no resta — transforma en fracción.')">La resta de exponentes</button>
+    </div>
+    <div class="feedback" id="negexp-fb"></div>
+  </div>
+
+  <!-- Práctica enteros -->
+  <h3>✏️ Practicá con enteros</h3>
+  <div class="card card-accent">
+    <p>Calculá y escribí el resultado (incluyendo el signo):</p>
+    <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.8rem; margin-top:0.5rem">
+      <li class="mono">(−3)³ = <input class="fill-blank" id="ei1" placeholder="?" maxlength="5" oninput="checkInline(this,-27,'ei1-fb')"> <div class="feedback" id="ei1-fb"></div></li>
+      <li class="mono">(−1)¹⁰⁰ = <input class="fill-blank" id="ei2" placeholder="?" maxlength="3" oninput="checkInline(this,1,'ei2-fb')"> <div class="feedback" id="ei2-fb"></div></li>
+      <li class="mono">(−5)² = <input class="fill-blank" id="ei3" placeholder="?" maxlength="4" oninput="checkInline(this,25,'ei3-fb')"> <div class="feedback" id="ei3-fb"></div></li>
+      <li class="mono">−5² = <input class="fill-blank" id="ei4" placeholder="?" maxlength="4" oninput="checkInline(this,-25,'ei4-fb')"> <div class="feedback" id="ei4-fb"></div></li>
+      <li class="mono">2⁻³ = 1/<input class="fill-blank" id="ei5" placeholder="?" maxlength="2" oninput="checkInline(this,8,'ei5-fb')"> <div class="feedback" id="ei5-fb"></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════ AUTOEVALUACIÓN ══════════════════════ -->
+<section class="section" id="autoeval">
+  <div class="section-badge">🎯 Parte 4 · Autoevaluación</div>
+  <h2 class="section-title">¿Cuánto aprendiste?</h2>
+  <p class="section-intro">20 ejercicios variados. Se corrigen solos. Al final ves tu puntaje y en qué temas mejorar.</p>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="eval-progress" style="width:0%"></div>
+  </div>
+  <p class="text-muted" style="font-size:0.85rem; margin-bottom:1.5rem">Respondidas: <span id="eval-count">0</span> / <span id="eval-total">20</span></p>
+
+  <div id="eval-questions"></div>
+
+  <div class="score-display" id="score-display" style="display:none">
+    <div class="score-number" id="score-num">—</div>
+    <div class="score-label">puntos sobre 20</div>
+    <div class="score-msg" id="score-msg"></div>
+    <div style="margin-top:1.5rem">
+      <button class="check-btn" onclick="resetEval()">Reintentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MARCO TEÓRICO ══════════════════════ -->
+<section class="section" id="teoria">
+  <div class="section-badge">📚 Parte 5 · Sistematización</div>
+  <h2 class="section-title">Marco teórico: lo que descubriste, ahora en forma rigurosa</h2>
+  <p class="section-intro">Después de explorar, acá encontrás el lenguaje matemático formal de todo lo que dedujiste.</p>
+
+  <div class="teoria-block">
+    <h4>📌 Definición de potencia (ℕ)</h4>
+    <p>Dado un número natural <em>a</em> (llamado <strong>base</strong>) y un número natural <em>n</em> (llamado <strong>exponente</strong>), la potencia se define como:</p>
+    <div class="formula-box">aⁿ = a × a × a × … × a &nbsp;(n veces)</div>
+    <p class="text-muted" style="font-size:0.9rem">Casos especiales: a¹ = a &nbsp;|&nbsp; a⁰ = 1 (a ≠ 0)</p>
+  </div>
+
+  <div class="teoria-block">
+    <h4>📌 Propiedades de las potencias (misma base)</h4>
+    <div class="formula-box">Producto: aᵐ × aⁿ = a<sup style="font-size:0.65em">m+n</sup></div>
+    <div class="formula-box">Cociente: aᵐ / aⁿ = a<sup style="font-size:0.65em">m−n</sup> &nbsp;(a ≠ 0, m > n en ℕ)</div>
+    <div class="formula-box">Potencia de potencia: (aᵐ)ⁿ = a<sup style="font-size:0.65em">m·n</sup></div>
+    <div class="formula-box">Potencia de producto: (a·b)ⁿ = aⁿ · bⁿ</div>
+    <div class="formula-box">Potencia de cociente: (a/b)ⁿ = aⁿ / bⁿ &nbsp;(b ≠ 0)</div>
+  </div>
+
+  <div class="teoria-block">
+    <h4>📌 Ampliación al campo de los enteros (ℤ)</h4>
+    <p><strong>Base negativa:</strong></p>
+    <ul style="margin-bottom:1rem">
+      <li>Si el exponente es <strong>par</strong>: el resultado es <span class="text-green">positivo</span>. Ej: (−3)⁴ = +81</li>
+      <li>Si el exponente es <strong>impar</strong>: el resultado es <span class="text-red">negativo</span>. Ej: (−3)³ = −27</li>
+    </ul>
+    <div class="formula-box">Regla general: (−a)ⁿ = aⁿ si n es par &nbsp;|&nbsp; (−a)ⁿ = −aⁿ si n es impar</div>
+
+    <p style="margin-top:1rem"><strong>Diferencia importante:</strong></p>
+    <div class="formula-box">(−a)² ≠ −a²  &nbsp;→&nbsp;  (−3)² = +9 &nbsp;pero&nbsp; −3² = −9</div>
+
+    <p style="margin-top:1rem"><strong>Exponente negativo:</strong></p>
+    <div class="formula-box">a⁻ⁿ = 1/aⁿ &nbsp;(a ≠ 0)</div>
+    <p class="text-muted" style="font-size:0.9rem">Ejemplos: 2⁻³ = 1/8 &nbsp;|&nbsp; 5⁻² = 1/25 &nbsp;|&nbsp; 10⁻⁴ = 1/10.000</p>
+  </div>
+
+  <div class="teoria-block">
+    <h4>📌 Cuadro resumen de signos</h4>
+    <table class="pattern-table">
+      <thead><tr><th>Base</th><th>Exponente</th><th>Signo del resultado</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td class="text-blue">positivo</td><td>cualquiera</td><td class="text-green">positivo</td><td class="mono">3⁴ = +81</td></tr>
+        <tr><td class="text-red">negativo</td><td class="text-green">par</td><td class="text-green">positivo</td><td class="mono">(−3)⁴ = +81</td></tr>
+        <tr><td class="text-red">negativo</td><td class="text-red">impar</td><td class="text-red">negativo</td><td class="mono">(−3)³ = −27</td></tr>
+        <tr><td>cualquiera</td><td class="text-red">negativo</td><td colspan="2" class="text-yellow mono">a⁻ⁿ = 1/aⁿ</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center; margin-top:3rem; padding: 2rem; background:var(--surface); border-radius:16px; border:1px solid var(--border)">
+    <span class="emoji-big">🚀</span>
+    <p style="font-family:'Space Grotesk',sans-serif; font-size:1.2rem; font-weight:600; margin-bottom:0.5rem">¡Lo exploraste todo!</p>
+    <p class="text-muted">Descubriste por vos mismo lo que los matemáticos sistematizaron hace siglos.</p>
+  </div>
+</section>
+
+<script>
+// ══════════════ HERO ANIMATION ══════════════
+let expN = 1;
+let dir = 1;
+function animHero() {
+  const base = 2;
+  expN += dir;
+  if (expN >= 10) dir = -1;
+  if (expN <= 0)  dir = 1;
+  document.getElementById('exp-display').textContent = expN;
+  const val = Math.pow(base, expN);
+  document.querySelector('#hero-counter span').textContent = val.toLocaleString('es');
+}
+setInterval(animHero, 900);
+
+// ══════════════ SLIDER CALCULATOR ══════════════
+function updateCalc() {
+  const b = parseInt(document.getElementById('sl-base').value);
+  const e = parseInt(document.getElementById('sl-exp').value);
+  document.getElementById('val-base').textContent = b;
+  document.getElementById('val-exp').textContent = e;
+
+  const result = Math.pow(b, e);
+  document.getElementById('calc-display').innerHTML =
+    `<span class="base">${b}</span><span class="exp">${e}</span><span class="eq"> = </span><span class="res" id="calc-result">${result.toLocaleString('es')}</span>`;
+
+  // develop
+  let dev = '';
+  if (e === 0) { dev = `cualquier número elevado a 0 = 1`; }
+  else if (e === 1) { dev = `${b}¹ = ${b}`; }
+  else { dev = Array(e).fill(b).join(' × ') + ` = ${result.toLocaleString('es')}`; }
+  document.getElementById('calc-develop').textContent = dev;
+}
+updateCalc();
+
+// ══════════════ FILL BLANK CHECK ══════════════
+function checkFill(id, correct, fbId) {
+  const inp = document.getElementById(id);
+  const fb  = document.getElementById(fbId);
+  const val = parseFloat(inp.value.trim());
+  if (isNaN(val)) { fb.className='feedback err'; fb.innerHTML='Ingresá un número.'; return; }
+  if (val === correct) {
+    inp.className = 'fill-blank correct';
+    fb.className  = 'feedback ok';
+    fb.innerHTML  = '✓ ¡Correcto!';
+  } else {
+    inp.className = 'fill-blank wrong';
+    fb.className  = 'feedback err';
+    fb.innerHTML  = `✗ Revisá. Pensá en multiplicar ${correct > 0 ? '' : ''}…`;
+  }
+}
+
+function checkBact(inp, correct) {
+  const val = parseFloat(inp.value.trim());
+  if (!isNaN(val)) {
+    inp.className = val === correct ? 'fill-blank correct' : 'fill-blank';
+  }
+}
+
+function checkInline(inp, correct, fbId) {
+  const fb  = document.getElementById(fbId);
+  if (!fb) return;
+  const val = parseFloat(inp.value.trim());
+  if (isNaN(val)) { fb.className='feedback'; fb.style.display='none'; return; }
+  if (val === correct) {
+    inp.className = 'fill-blank correct';
+    fb.className  = 'feedback ok'; fb.innerHTML = '✓ ¡Correcto!';
+  } else {
+    inp.className = 'fill-blank wrong';
+    fb.className  = 'feedback err'; fb.innerHTML = '✗ Revisá.';
+  }
+}
+
+// ══════════════ TOGGLE REVEAL ══════════════
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('visible');
+}
+
+// ══════════════ TABS ══════════════
+function openTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ══════════════ PROP QUIZ ══════════════
+function checkProp(containerId, correctIdx, fbId, successMsg) {
+  const container = document.getElementById(containerId);
+  const buttons = container.querySelectorAll('.quiz-option');
+  const clickedIdx = Array.from(buttons).indexOf(event.target);
+  const fb = document.getElementById(fbId);
+
+  buttons.forEach(b => { b.disabled = true; b.classList.remove('selected'); });
+  event.target.classList.add('selected');
+
+  if (clickedIdx === correctIdx) {
+    event.target.classList.add('correct');
+    fb.className = 'feedback ok';
+    fb.innerHTML = '✓ ' + successMsg;
+  } else {
+    event.target.classList.add('wrong');
+    buttons[correctIdx].classList.add('correct');
+    fb.className = 'feedback err';
+    fb.innerHTML = '✗ ' + successMsg;
+  }
+}
+
+// ══════════════ MATCH QUIZ ══════════════
+const matchItems = [
+  { q: '3 × 3 × 3 × 3', opts: ['3⁵', '3⁴', '4³', '3³'], correct: 1 },
+  { q: '5²',             opts: ['10', '7', '25', '52'], correct: 2 },
+  { q: '2⁶',             opts: ['12', '64', '32', '36'], correct: 1 },
+  { q: '10³',            opts: ['30', '100', '1000', '300'], correct: 2 },
+];
+
+function buildMatchQuiz() {
+  const div = document.getElementById('match-quiz');
+  matchItems.forEach((item, i) => {
+    const html = `
+      <div class="card card-blue" style="margin-bottom:1rem">
+        <p class="mono" style="font-size:1.1rem; margin-bottom:0.8rem">${item.q} = ?</p>
+        <div class="quiz-options" id="mq-${i}">
+          ${item.opts.map((o,j) => `<button class="quiz-option mono" onclick="checkMQ(${i},${j})">${o}</button>`).join('')}
+        </div>
+        <div class="feedback" id="mq-fb-${i}"></div>
+      </div>`;
+    div.innerHTML += html;
+  });
+}
+buildMatchQuiz();
+
+function checkMQ(qi, selectedIdx) {
+  const item = matchItems[qi];
+  const container = document.getElementById(`mq-${qi}`);
+  const fb = document.getElementById(`mq-fb-${qi}`);
+  const buttons = container.querySelectorAll('.quiz-option');
+  buttons.forEach(b => b.disabled = true);
+  buttons[selectedIdx].classList.add('selected');
+  if (selectedIdx === item.correct) {
+    buttons[selectedIdx].classList.add('correct');
+    fb.className = 'feedback ok'; fb.innerHTML = '✓ ¡Correcto!';
+  } else {
+    buttons[selectedIdx].classList.add('wrong');
+    buttons[item.correct].classList.add('correct');
+    fb.className = 'feedback err'; fb.innerHTML = '✗ La correcta estaba marcada en verde.';
+  }
+}
+
+// ══════════════ INTEGER TABLE ══════════════
+function revealIntTable() {
+  document.getElementById('int1-cell').textContent = '−8';
+  document.getElementById('int1-cell').className = 'mono text-yellow';
+  document.getElementById('int1-sign-cell').innerHTML = '<span class="pill pill-orange">negativo</span>';
+
+  document.getElementById('int2-cell').textContent = '+16';
+  document.getElementById('int2-cell').className = 'mono text-yellow';
+  document.getElementById('int2-sign-cell').innerHTML = '<span class="pill pill-green">positivo</span>';
+
+  document.getElementById('int3-cell').textContent = '−32';
+  document.getElementById('int3-cell').className = 'mono text-yellow';
+  document.getElementById('int3-sign-cell').innerHTML = '<span class="pill pill-orange">negativo</span>';
+
+  const fb = document.getElementById('int-fb');
+  fb.className = 'feedback hint';
+  fb.innerHTML = '¿Ves el patrón? El signo alterna: neg, pos, neg, pos, neg… ¿Podés formular la regla?';
+}
+
+// ══════════════ EVALUACIÓN ══════════════
+const evalQuestions = [
+  // naturales - concepto
+  { type:'mc', q:'¿Qué significa 3⁴?', opts:['3+4=7','3×4=12','3×3×3×3','4×4×4'], correct:2, topic:'Concepto' },
+  { type:'mc', q:'¿Cuánto vale 2⁵?', opts:['10','32','64','25'], correct:1, topic:'Concepto' },
+  { type:'mc', q:'¿Cuánto vale 7¹?', opts:['1','7','14','49'], correct:1, topic:'Concepto' },
+  { type:'mc', q:'¿Cuánto vale 9⁰?', opts:['0','9','1','81'], correct:2, topic:'Concepto' },
+  // propiedades
+  { type:'mc', q:'2³ × 2⁴ = ?', opts:['2⁷','2¹²','4⁷','2¹'], correct:0, topic:'Propiedades' },
+  { type:'mc', q:'5⁶ / 5² = ?', opts:['5⁸','5⁴','5³','1⁴'], correct:1, topic:'Propiedades' },
+  { type:'mc', q:'(3²)⁴ = ?', opts:['3⁶','3⁸','9⁸','3²'], correct:1, topic:'Propiedades' },
+  { type:'mc', q:'(2×5)³ = ?', opts:['2³+5³','2³×5³','2×5³','(10)³ y esto es 1000'], correct:3, topic:'Propiedades' },
+  { type:'mc', q:'¿Qué propiedad se usa en: 4³ × 4⁵ = 4⁸?', opts:['Potencia de potencia','Producto de misma base','Cociente de misma base','Potencia de producto'], correct:1, topic:'Propiedades' },
+  { type:'mc', q:'10² × 10³ = ?', opts:['10⁵','20⁵','10⁶','100³'], correct:0, topic:'Propiedades' },
+  // enteros - base negativa
+  { type:'mc', q:'(−2)⁴ = ?', opts:['−16','16','−8','8'], correct:1, topic:'Enteros' },
+  { type:'mc', q:'(−3)³ = ?', opts:['9','27','−27','−9'], correct:2, topic:'Enteros' },
+  { type:'mc', q:'(−1)¹⁰⁰ = ?', opts:['−1','100','1','−100'], correct:2, topic:'Enteros' },
+  { type:'mc', q:'(−1)⁷ = ?', opts:['1','7','−7','−1'], correct:3, topic:'Enteros' },
+  { type:'mc', q:'¿Cuál es la diferencia entre (−5)² y −5²?', opts:['Son iguales, ambas −25','Son iguales, ambas +25','(−5)²=+25 pero −5²=−25','(−5)²=−25 pero −5²=+25'], correct:2, topic:'Enteros' },
+  // exponente negativo
+  { type:'mc', q:'2⁻³ = ?', opts:['−8','1/8','−1/8','8'], correct:1, topic:'Exp. negativo' },
+  { type:'mc', q:'5⁻² = ?', opts:['1/25','−25','25','1/10'], correct:0, topic:'Exp. negativo' },
+  { type:'mc', q:'10⁻¹ = ?', opts:['−10','0.1','10','−0.1'], correct:1, topic:'Exp. negativo' },
+  // mixtos
+  { type:'mc', q:'¿Qué resultado tiene (−4)² + 2³?', opts:['8','24','24','−8'], correct:2, topic:'Mixto' },
+  { type:'mc', q:'Un número elevado a exponente par siempre da resultado…', opts:['Negativo','Positivo','Cero','Depende de la base'], correct:3, topic:'Enteros' },
+];
+// fix: pregunta 18, (−4)²=16, 2³=8, total=24; corregimos options
+evalQuestions[18].opts = ['8','24','−8','16'];
+evalQuestions[18].correct = 1;
+
+let evalAnswers = new Array(evalQuestions.length).fill(null);
+let evalScore = 0;
+let evalDone = 0;
+
+function buildEval() {
+  const div = document.getElementById('eval-questions');
+  div.innerHTML = '';
+  document.getElementById('eval-total').textContent = evalQuestions.length;
+  evalAnswers = new Array(evalQuestions.length).fill(null);
+  evalDone = 0;
+  evalScore = 0;
+  updateProgress();
+  document.getElementById('score-display').style.display = 'none';
+
+  evalQuestions.forEach((q, i) => {
+    const html = `
+      <div class="card" style="margin-bottom:1.2rem" id="eq-card-${i}">
+        <p style="font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem">
+          <span class="pill pill-blue">${q.topic}</span> &nbsp; Pregunta ${i+1}
+        </p>
+        <p class="mono" style="font-size:1.05rem; margin-bottom:0.8rem">${q.q}</p>
+        <div class="quiz-options" id="eq-${i}">
+          ${q.opts.map((o,j) => `<button class="quiz-option" onclick="answerEval(${i},${j})">${o}</button>`).join('')}
+        </div>
+        <div class="feedback" id="eq-fb-${i}"></div>
+      </div>`;
+    div.innerHTML += html;
+  });
+}
+buildEval();
+
+function answerEval(qi, selectedIdx) {
+  if (evalAnswers[qi] !== null) return; // ya respondida
+  const q = evalQuestions[qi];
+  const container = document.getElementById(`eq-${qi}`);
+  const fb = document.getElementById(`eq-fb-${qi}`);
+  const buttons = container.querySelectorAll('.quiz-option');
+
+  buttons.forEach(b => b.disabled = true);
+  buttons[selectedIdx].classList.add('selected');
+  evalAnswers[qi] = selectedIdx;
+
+  if (selectedIdx === q.correct) {
+    buttons[selectedIdx].classList.add('correct');
+    fb.className = 'feedback ok';
+    fb.innerHTML = '✓ ¡Correcto!';
+    evalScore++;
+  } else {
+    buttons[selectedIdx].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    fb.className = 'feedback err';
+    fb.innerHTML = '✗ La respuesta correcta está marcada.';
+  }
+
+  evalDone++;
+  updateProgress();
+
+  if (evalDone === evalQuestions.length) {
+    setTimeout(showScore, 600);
+  }
+}
+
+function updateProgress() {
+  const pct = (evalDone / evalQuestions.length) * 100;
+  document.getElementById('eval-progress').style.width = pct + '%';
+  document.getElementById('eval-count').textContent = evalDone;
+}
+
+function showScore() {
+  const sd = document.getElementById('score-display');
+  sd.style.display = 'block';
+  document.getElementById('score-num').textContent = evalScore + '/' + evalQuestions.length;
+
+  let msg = '', color = '';
+  const pct = evalScore / evalQuestions.length;
+  if (pct >= 0.9)      { msg = '🏆 ¡Excelente! Dominás la potenciación.'; color = 'var(--green)'; }
+  else if (pct >= 0.7) { msg = '👍 ¡Muy bien! Algunos detalles a repasar.'; color = 'var(--yellow)'; }
+  else if (pct >= 0.5) { msg = '📖 Bien encaminado/a. Repasá las partes donde erraste.'; color = 'var(--accent)'; }
+  else                 { msg = '💪 Seguí explorando. Volvé a las actividades de descubrimiento.'; color = 'var(--red)'; }
+
+  document.getElementById('score-num').style.color = color;
+  document.getElementById('score-msg').innerHTML = msg;
+  sd.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetEval() {
+  buildEval();
+  document.getElementById('eval-questions').scrollIntoView({ behavior:'smooth' });
+}
+</script>
+</body>
+</html>
